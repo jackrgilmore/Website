@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- A private shortcut to Jack's Christmas list (a claude.ai page), for texting to family.
+<!-- Jack's Christmas list for family. Built by make_site.py from his list on claude.ai: edit there, not here.
      Nothing on the site links here and it is not in sitemap.xml; noindex keeps search engines out.
-     The og: tags give the link a title and picture in iMessage and email. -->
+     The ticks are only for the person looking: nothing is saved, a reload clears them. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,14 +9,120 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Jack's Christmas List</title>
 <meta property="og:title" content="Jack's Christmas List">
-<meta property="og:description" content="Click a gift to buy it, then check it off.">
+<meta property="og:description" content="Photos and a link to every gift.">
 <meta property="og:image" content="https://jackgilmorecreative.com/christmas/preview.jpg">
 <meta property="og:url" content="https://jackgilmorecreative.com/christmas/">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=https://claude.ai/artifact/XLXEpfqXtkiA5S3f5eX1gS">
-<script>location.replace("https://claude.ai/artifact/XLXEpfqXtkiA5S3f5eX1gS");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root { --bg: #fbf6ee; --card: #fff; --fg: #2a1d1a; --muted: #6f5f58; --line: #ecdccb; --photo: #f3efe9;
+  --red: #b3202f; --red-deep: #8a1622; --green: #1d5b3a; --gold: #b8892b; --gold-soft: #fbf0d9;
+  --stripe: repeating-linear-gradient(-45deg, var(--red) 0 12px, #fff 12px 24px); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1d17; --card: #172a21; --fg: #f4ece2; --muted: #b5a99d; --line: #2a4136; --photo: #e9e4dc;
+  --red: #e2475a; --red-deep: #a82a3b; --green: #7fcf9d; --gold: #e8bd5a; --gold-soft: #33301e; color-scheme: dark;
+  --stripe: repeating-linear-gradient(-45deg, var(--red) 0 12px, #f4ece2 12px 24px); } }
+:root[data-theme="dark"] { --bg: #0f1d17; --card: #172a21; --fg: #f4ece2; --muted: #b5a99d; --line: #2a4136; --photo: #e9e4dc;
+  --red: #e2475a; --red-deep: #a82a3b; --green: #7fcf9d; --gold: #e8bd5a; --gold-soft: #33301e; color-scheme: dark;
+  --stripe: repeating-linear-gradient(-45deg, var(--red) 0 12px, #f4ece2 12px 24px); }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: "Nunito", system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+.snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.snow i { position: absolute; top: -20px; color: var(--green); opacity: .18; font-style: normal; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+.wrap { position: relative; width: min(1280px, 100%); margin: 0 auto; padding: 0 max(24px, env(safe-area-inset-right, 0px)) 40px max(24px, env(safe-area-inset-left, 0px)); }
+.cane { height: 8px; background: var(--stripe); border-radius: 0 0 6px 6px; margin-bottom: 18px; }
+header { display: flex; justify-content: space-between; align-items: end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 18px; }
+h1 { font-family: "Mountains of Christmas", Georgia, serif; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1; margin: 0; color: var(--red); }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.tag { background: var(--gold-soft); border: 2px dashed var(--gold); border-radius: 14px; padding: 8px 14px; }
+.btn { padding: 9px 16px; border-radius: 12px; border: 2px solid var(--green); background: var(--green); color: var(--bg); cursor: pointer; font: inherit; font-weight: 800; }
+.status { color: var(--muted); font-size: 13px; min-height: 1.2em; margin: 6px 0 0; text-align: right; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 5px 0 var(--line); display: flex; flex-direction: column; }
+.photo { aspect-ratio: 1; background: var(--photo); }
+.photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.body { padding: 14px 16px 18px; display: grid; gap: 4px; flex: 1; align-content: start; }
+.name { font-weight: 800; font-size: 1.05rem; }
+.meta { display: flex; gap: 10px; color: var(--muted); }
+.price { color: var(--green); font-weight: 800; }
+.note { font-size: 14px; }
+.card.got { opacity: .62; }
+.card.got .photo { filter: grayscale(.6); }
+.photo { position: relative; }
+.stamp { position: absolute; top: 12px; left: 12px; background: var(--green); color: #fff; font-weight: 800; font-size: 13px; padding: 4px 12px; border-radius: 99px; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.buy { padding: 8px 14px; border-radius: 99px; border: 2px solid var(--green); background: transparent; color: var(--green); font: inherit; font-weight: 800; cursor: pointer; }
+.buy:disabled { opacity: .5; cursor: wait; }
+.card.got .buy { border-color: var(--line); color: var(--muted); }
+.bar { display: flex; gap: 12px 20px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.count { font-weight: 800; color: var(--green); }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.note-line { color: var(--muted); font-size: 13px; margin: 0; }
+.go { justify-self: start; padding: 9px 18px; border-radius: 99px; background: var(--red); color: #fff; text-decoration: none; font-weight: 800; box-shadow: 0 3px 0 var(--red-deep); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+</style>
 </head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding:3em">
-<p>Opening Jack's Christmas list… <a href="https://claude.ai/artifact/XLXEpfqXtkiA5S3f5eX1gS">Click here</a> if it doesn't open.</p>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="cane"></div>
+  <header>
+    <div><h1 id="title">Jack's Christmas List</h1><p class="sub">Click a button to go straight to each gift. 🎁</p></div>
+    <div><button class="btn" id="pdf">Download PDF to print</button><p class="status" id="st"></p></div>
+  </header>
+  <div id="sizes"></div>
+  <div class="bar"><span class="count" id="count"></span><p class="note-line">Tick things off as you go. Ticks are just for you and clear when you reload.</p></div>
+  <main class="grid" id="grid"></main>
+</div>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/listfonts.js"></script>
+<script src="vendor/listpdf.js"></script>
+<script>
+(() => {
+  const DATA = {"name": "Jack", "sizes": "Tops: M for looser fits, L for slim ones · Pants: 34×34 (longer is better) · Likes dark greens, browns, black", "items": [{"id": "u8", "name": "Balmacaan Coat", "brand": "Uniqlo", "category": "Outerwear", "price": "$99.90", "url": "https://www.uniqlo.com/us/en/products/E487328-000/00", "img": "img/u8.jpg", "note": ""}, {"id": "t1", "name": "Handsewn Loafer, Tobacco", "brand": "Thursday Boots", "category": "Shoes", "price": "$168", "url": "https://thursdayboots.com/products/mens-handsewn-loafer-tobacco", "img": "img/t1.jpg", "note": ""}, {"id": "t3", "name": "Premier Low Top Sneaker, White", "brand": "Thursday Boots", "category": "Shoes", "price": "$135", "url": "https://thursdayboots.com/products/mens-premier-low-top-sneaker-white", "img": "img/t3.jpg", "note": ""}, {"id": "t4", "name": "Classic Leather Belt, Brown", "brand": "Thursday Boots", "category": "Accessories", "price": "$80", "url": "https://thursdayboots.com/products/brown-belt", "img": "img/t4.jpg", "note": ""}, {"id": "g4", "name": "AirTag", "brand": "Apple", "category": "Tech", "price": "$29", "url": "https://www.apple.com/shop/buy-airtag/airtag", "img": "img/g4.jpg", "note": ""}, {"id": "g5", "name": "Cashmere Scarf, Dark Brown", "brand": "Uniqlo", "category": "Accessories", "price": "$59.90", "url": "https://www.uniqlo.com/us/en/products/E486760-000/00", "img": "img/g5.jpg", "note": ""}, {"id": "c1", "name": "Flannel Shirt | Heather, Dark Green", "brand": "Uniqlo", "category": "Shirts", "price": "$49.90", "url": "https://www.uniqlo.com/us/en/products/E486600-000/00", "img": "img/c1.jpg", "note": ""}, {"id": "c2", "name": "Soft Brushed Turtleneck T-Shirt, Olive", "brand": "Uniqlo", "category": "Basics", "price": "$19.90", "url": "https://www.uniqlo.com/us/en/products/E486129-000/00", "img": "img/c2.jpg", "note": ""}, {"id": "s1", "name": "Cashmere Knitted Beanie, Dark Brown", "brand": "Uniqlo", "category": "Accessories", "price": "$39.90", "url": "https://www.uniqlo.com/us/en/products/E486755-000/00", "img": "img/s1.jpg", "note": ""}, {"id": "s2", "name": "Cashmere Knitted Gloves, Dark Brown", "brand": "Uniqlo", "category": "Accessories", "price": "$39.90", "url": "https://www.uniqlo.com/us/en/products/E486764-000/00", "img": "img/s2.jpg", "note": ""}, {"id": "g7", "name": "Tech Pouch (Small)", "brand": "Peak Design", "category": "Little things", "price": "$39.89 (sale)", "url": "https://www.peakdesign.com/products/tech-pouch", "img": "img/g7.jpg", "note": ""}]};
+  const el = (t, p = {}, ...k) => { const n = document.createElement(t); Object.assign(n, p); for (const c of k) if (c != null) n.append(c); return n; };
+  const safe = (u) => typeof u === "string" && /^https:\/\//.test(u) ? u : null;
+  const img = (i) => typeof i.img === "string" && /^img\/[\w-]+\.jpg$/.test(i.img) ? i.img : "";
+  for (let n = 0; n < 24; n++) document.getElementById("snow").append(el("i", { textContent: n % 3 ? "❄" : "✦", style: `left:${Math.random() * 100}%;font-size:${10 + Math.random() * 16}px;animation-duration:${10 + Math.random() * 14}s;animation-delay:-${Math.random() * 20}s` }));
+  const title = DATA.name + "'s Christmas List";
+  document.getElementById("title").textContent = title;
+  if (DATA.sizes) document.getElementById("sizes").append(el("p", { className: "tag" }, el("strong", { textContent: "Sizes: " }), DATA.sizes));
+
+  // Ticks live only in this variable: never saved anywhere.
+  const ticked = new Set(), G = document.getElementById("grid");
+  function render() {
+    G.replaceChildren();
+    for (const i of DATA.items) {
+      const got = ticked.has(i.id);
+      const body = el("div", { className: "body" }, el("div", { className: "name", textContent: i.name }),
+        el("div", { className: "meta" }, el("span", { className: "price", textContent: i.price }), el("span", { textContent: i.brand })));
+      if (i.note) body.append(el("div", { className: "note", textContent: "Wants: " + i.note }));
+      const acts = el("div", { className: "acts" });
+      if (safe(i.url)) acts.append(el("a", { className: "go", href: safe(i.url), target: "_blank", rel: "noopener", textContent: "Get it" + (i.brand ? " at " + i.brand : "") + " →" }));
+      const b = el("button", { className: "buy", textContent: got ? "Untick" : "Tick off ✓" });
+      b.onclick = () => { got ? ticked.delete(i.id) : ticked.add(i.id); render(); };
+      acts.append(b); body.append(acts);
+      const ph = el("div", { className: "photo" }, img(i) ? el("img", { src: img(i), alt: i.name }) : null);
+      if (got) ph.append(el("span", { className: "stamp", textContent: "Ticked ✓" }));
+      G.append(el("article", { className: "card" + (got ? " got" : "") }, ph, body));
+    }
+    if (!DATA.items.length) G.append(el("p", { textContent: "Nothing on the list yet." }));
+    document.getElementById("count").textContent = ticked.size ? ticked.size + " of " + DATA.items.length + " ticked" : DATA.items.length + " gifts";
+  }
+  render();
+
+  const b = document.getElementById("pdf"), st = document.getElementById("st");
+  b.onclick = async () => {
+    st.textContent = "Making the PDF…";
+    try {
+      const blob = await window.listPdf(title, DATA.sizes, DATA.items);
+      const a = el("a", { href: URL.createObjectURL(blob), download: "christmas-list-2026.pdf" });
+      document.body.append(a); a.click(); a.remove(); st.textContent = "";
+    } catch { st.textContent = "Couldn't make the PDF."; }
+  };
+})();
+</script>
 </body>
 </html>
